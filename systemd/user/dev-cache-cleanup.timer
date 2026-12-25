@@ -1,0 +1,10 @@
+[Unit]
+Description=Weekly dev cache cleanup (mise, uv, pip, cargo, /tmp)
+
+[Timer]
+OnCalendar=Sun *-*-* 04:30:00
+RandomizedDelaySec=30m
+Persistent=true
+
+[Install]
+WantedBy=timers.target

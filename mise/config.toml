@@ -1,0 +1,11 @@
+[tools]
+actionlint = "latest"
+cargo-binstall = "latest"
+"cargo:cargo-audit" = "latest"
+gitleaks = "latest"
+osv-scanner = "latest"
+python = "3.13.12"
+zizmor = "latest"
+
+[settings.upgrade]
+auto_prune = true

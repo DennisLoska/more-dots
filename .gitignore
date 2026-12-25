@@ -27,3 +27,17 @@
 **/shell-snapshots/
 **/cache/
 **/backups/
+
+# Never track provider runtime logs, session archives, or generated media
+/claude/debug/
+/claude/file-history/
+/claude/plans/
+/claude/telemetry/
+/claude/todos/
+/claude/rm-guard/
+/claude/cc-plugin-buddy/
+/claude/stats-cache.json
+/codex/archived_sessions/
+/codex/session_index.jsonl
+/codex/session_index.jsonl.lock
+/codex/generated_images/
