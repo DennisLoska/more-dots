@@ -1,0 +1,8 @@
+[Unit]
+Description=Clean mise, uv, pip, inactive Cargo targets, and stale /tmp dev caches
+
+[Service]
+Type=oneshot
+ExecStart=%h/scripts/dev-cache-cleanup.sh
+Nice=19
+IOSchedulingClass=idle
