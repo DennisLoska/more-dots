@@ -1,31 +1,35 @@
 # more-dots
 
-Here you can find my custom dotfiles and Neovim configuration.
+Personal dotfiles, Neovim setup, AI coding agent configs, and Linux workstation automation.
 
-## System Tuning (`flux`)
+## Repository Layout
 
-Host: Minisforum MS-S1 MAX, Kingston OM8TAP42048K1-A00 NVMe + LUKS2 `root` (`limine` bootloader config backed up in `limine`).
+| Path | Description |
+| :--- | :--- |
+| `.zshrc`, `.zsh_aliases`, `.profile` | Zsh environment, prompt, and shell aliases |
+| `.tmux.conf`, `ghostty/` | Tmux and Ghostty terminal configuration |
+| `nvim/`, `.vimrc` | Neovim and Vim configuration |
+| `mise/` | Runtime and tool version management (`config.toml`) |
+| `agents/`, `AGENTS.md` | Shared global rules and agent instructions |
+| `antigravity/`, `claude/`, `codex/`, `opencode/` | Synced AI agent configs, skills, and hooks |
+| `scripts/` | Backup scripts, dev-cache cleanup, audio/tmux helpers, and system tuning |
+| `systemd/user/` | User systemd services and timers (weekly dev-cache cleanup) |
+| `udev/rules.d/` | System udev rules |
+| `limine` | Bootloader configuration backup (`/etc/default/limine`) |
+| `docs/` | Host-specific setup and tuning notes |
 
-### NVMe + LUKS2 I/O Latency Tuning
+## Automation & Backups
 
-Fixes a storage I/O bottleneck where `dm-0` write latency spiked to 571-2,200 ms, bringing it down to ~9.7 ms (matching `nvme0n1` 1:1). `/etc/fstab` and `/boot` are intentionally untouched.
+Scripts in `scripts/` are designed to be symlinked or run from `~/scripts`:
 
-1. **LUKS2 persistent flags** (`allow-discards`, `no-read-workqueue`, `no-write-workqueue`) stored in the LUKS2 header:
-   ```bash
-   sudo cryptsetup --allow-discards --perf-no_read_workqueue --perf-no_write_workqueue --persistent refresh root
-   ```
-2. **Weekly TRIM** via systemd timer:
-   ```bash
-   sudo systemctl enable --now fstrim.timer
-   ```
-3. **NVMe I/O scheduler** set to `none` via `udev/rules.d/60-nvme-scheduler.rules` (installed at `/etc/udev/rules.d/60-nvme-scheduler.rules`):
-   ```udev
-   ACTION=="add|change", KERNEL=="nvme[0-9]*", ATTR{queue/scheduler}="none"
-   ```
+- **Agent config backups** (`*-backup.sh`): Sync local agent setups into this repo with built-in secret scanning (`antigravity`, `claude`, `codex`, `opencode`).
+- **Dev cache cleanup** (`dev-cache-cleanup.sh` + `systemd/user/dev-cache-cleanup.{service,timer}`): Prunes `mise`, `uv`, `pip`, stale Rust `target/` dirs, and old `/tmp` scratch files.
+- **Workstation helpers**: `tmux_fzf.sh`, `tmux_garden.sh`, `pr_viewer.sh`, `audio-jack-setup.sh`, `lm-studio-amd.sh`, `nvme-luks-io-tuning.sh`.
 
-Verify or re-apply idempotently with `scripts/nvme-luks-io-tuning.sh`:
+## Host Notes
 
-```bash
-./scripts/nvme-luks-io-tuning.sh --check
-sudo ./scripts/nvme-luks-io-tuning.sh --apply
-```
+- [NVMe + LUKS2 I/O Latency Tuning (`flux`)](docs/flux-nvme-luks-io-tuning.md)
+
+## License
+
+[MIT](LICENSE)
