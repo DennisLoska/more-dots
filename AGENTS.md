@@ -158,4 +158,4 @@ Before marking complete, verify ALL that apply:
 - [ ] Lint/typecheck passes
 - [ ] No debug code, console.log, TODO/FIXME left behind
 - [ ] Tests added or updated if applicable
-- [ ] Nothing committed without explicit user approval
+- [ ] Nothing committed directly to `main`/`master` or merged without explicit user approval
