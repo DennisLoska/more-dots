@@ -1,0 +1,8 @@
+{
+  "formatDefaults": {
+    "gguf": "llama.cpp-linux-x86_64-vulkan-avx2"
+  },
+  "versions": {
+    "llama.cpp-linux-x86_64-vulkan-avx2": "2.90.0"
+  }
+}

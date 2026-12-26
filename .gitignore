@@ -41,3 +41,10 @@
 /codex/session_index.jsonl
 /codex/session_index.jsonl.lock
 /codex/generated_images/
+
+# Never track LM Studio credentials, local identity/keys, or model caches
+/lmstudio/credentials/
+/lmstudio/**/lms-key-*
+/lmstudio/**/local-identity.json
+/lmstudio/**/local-inference.json
+/lmstudio/models/

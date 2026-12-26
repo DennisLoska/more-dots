@@ -1,0 +1,44 @@
+{
+  "json": [
+    [
+      "llama.cpp-linux-x86_64-nvidia-cuda12-avx2",
+      {
+        "fields": [
+          {
+            "key": "load.gpuStrictVramCap",
+            "value": true
+          }
+        ]
+      }
+    ],
+    [
+      "llama.cpp-linux-x86_64-nvidia-cuda-avx2",
+      {
+        "fields": []
+      }
+    ],
+    [
+      "llama.cpp-linux-x86_64-vulkan-avx2",
+      {
+        "fields": [
+          {
+            "key": "load.gpuSplitConfig",
+            "value": {
+              "strategy": "evenly",
+              "disabledGpus": [
+                1
+              ],
+              "priority": [],
+              "customRatio": []
+            }
+          }
+        ]
+      }
+    ]
+  ],
+  "meta": {
+    "values": [
+      "map"
+    ]
+  }
+}

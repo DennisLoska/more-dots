@@ -1,0 +1,104 @@
+{
+  "language": "en",
+  "sidebar": {
+    "showButtonNames": false,
+    "monochromeSidebarIcons": true
+  },
+  "configs": {
+    "expandConfigsOnClick": true
+  },
+  "chat": {
+    "showSuggestionsOnNewChat": true,
+    "allowOnlyOneNewChat": true,
+    "alwaysShowPromptTemplate": false,
+    "useShiftEnterToSendMessage": false,
+    "useKeychordToRegenerate": true,
+    "unloadPreviousModelOnSelect": true,
+    "highlightChatMessageOnHover": true,
+    "doubleClickMessageToEdit": false,
+    "doubleClickChatCellRenames": false,
+    "aiNamingMode": "auto",
+    "autoExpandReasoningBlocks": false,
+    "reasoningBlocksVignette": true,
+    "messageGenInfoMode": "lastMessage",
+    "visualizeSpeculativeDecoding": false,
+    "chatFullWidth": false,
+    "neverAskForToolConfirmation": false,
+    "skipToolConfirmationPatterns": [
+      "mcp/searxngmcp:searxng_web_search",
+      "mcp/ddg-search:search",
+      "mcp/ddg-search:fetch_content"
+    ],
+    "showChatUtilityMenuLabels": true,
+    "pinnedPlugins": [],
+    "showRoleAndInsertButtons": false,
+    "scrollLastMessageToTop": "keepAtBottomAndLatch",
+    "showTokenCountInChatListings": true,
+    "moveDeletedItemsToTrash": true,
+    "sidebarSort": {
+      "field": "createdAt",
+      "direction": "desc"
+    },
+    "showSpringboardWhenClosingAllTabsInSplit": false,
+    "imageInputs": {
+      "userMaxImageDimensionPixelsEnabled": true,
+      "userMaxImageDimensionPixels": 2048,
+      "ignoreModelPreferredMaxImageDimension": false
+    }
+  },
+  "developer": {
+    "showExperimentalFeatures": false,
+    "experimentalLoadPresets": false,
+    "showDebugInfoBlocksInChat": false,
+    "showModelDownloadOptionData": false,
+    "showResourceConsumptionWidget": true,
+    "backendDownloadChannel": "stable",
+    "appUpdateChannel": "stable",
+    "runtimeLogVerbosityLevel": 3,
+    "allowDevelopmentPlugins": true,
+    "unloadPreviousJITModelOnLoad": false,
+    "jitModelTTL": {
+      "enabled": true,
+      "ttlSeconds": 21600
+    },
+    "autoUpdateExtensionPacks": true,
+    "autoDeleteExtensionPacks": true,
+    "separateReasoningContentInAPI": true,
+    "experimentFlags": [],
+    "apiPredictionHistoryEviction": {
+      "type": "time",
+      "ttlDays": 30
+    }
+  },
+  "ui": {
+    "missionControlFullscreen": false,
+    "showModelFileNameInMyModels": false,
+    "configureLoadParamsBeforeLoad": true,
+    "alwaysOpenModelLoaderFromPicker": false,
+    "contextDisplayMode": "percentage",
+    "appNavigationBarPosition": "left",
+    "showTabStripScrollBar": false,
+    "tabStripFullStripStyle": false,
+    "openDownloadsPaneOnStartNewModelDownload": false
+  },
+  "configPresetInclusiveness": {
+    "speculativeDecoding": false
+  },
+  "developerMode": true,
+  "userInterfaceComplexityLevel": 0,
+  "autoLoadBundledLLM": true,
+  "modelLoadingGuardrails": {
+    "mode": "low",
+    "customThresholdBytes": 4294967296,
+    "alwaysAllowLoadAnyway": false
+  },
+  "promptWhenCommittingUnsavedChangesWithNewFields": false,
+  "enableLocalService": true,
+  "useLlamaCppEngineProtocolRuntime3": true,
+  "useHFProxy": true,
+  "defaultContextLength": {
+    "type": "custom",
+    "value": 8192
+  },
+  "omlxPromptCacheMaxSizeGiB": "auto"
+}
