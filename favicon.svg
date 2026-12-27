@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="more-dots icon">
+  <defs>
+    <linearGradient id="bg" x1="20" y1="16" x2="236" y2="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#131A2E"/>
+      <stop offset="55%" stop-color="#0D1324"/>
+      <stop offset="100%" stop-color="#090D18"/>
+    </linearGradient>
+    <radialGradient id="glow-teal" cx="182" cy="74" r="112" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.22"/>
+      <stop offset="60%" stop-color="#6366F1" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#090D18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="glow-amber" cx="74" cy="182" r="84" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FBBF24" stop-opacity="0.24"/>
+      <stop offset="100%" stop-color="#090D18" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="rim" x1="128" y1="0" x2="128" y2="256" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6366F1" stop-opacity="0.10"/>
+    </linearGradient>
+    <linearGradient id="dot-cool" x1="64" y1="64" x2="196" y2="196" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2DD4BF"/>
+      <stop offset="55%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#818CF8"/>
+    </linearGradient>
+    <linearGradient id="dot-warm" x1="52" y1="160" x2="96" y2="204" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="55%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="soft" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <!-- Base squircle -->
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#bg)"/>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#glow-teal)"/>
+  <rect x="0" y="0" width="256" height="256" rx="56" fill="url(#glow-amber)"/>
+  <rect x="1.5" y="1.5" width="253" height="253" rx="54.5" fill="none" stroke="url(#rim)" stroke-width="2"/>
+
+  <!-- Subtle lattice guides -->
+  <g stroke="#334155" stroke-width="3" stroke-linecap="round" opacity="0.45">
+    <line x1="74" y1="74" x2="182" y2="74"/>
+    <line x1="74" y1="128" x2="182" y2="128"/>
+    <line x1="74" y1="182" x2="182" y2="182"/>
+    <line x1="74" y1="74" x2="74" y2="182"/>
+    <line x1="128" y1="74" x2="128" y2="182"/>
+    <line x1="182" y1="74" x2="182" y2="182"/>
+  </g>
+
+  <!-- Soft bloom on active dots -->
+  <circle cx="74" cy="182" r="24" fill="#FBBF24" opacity="0.28" filter="url(#soft)"/>
+  <circle cx="182" cy="74" r="22" fill="#2DD4BF" opacity="0.26" filter="url(#soft)"/>
+
+  <!-- 3x3 dot-matrix constellation -->
+  <!-- Row 1 -->
+  <circle cx="74" cy="74" r="14" fill="#334155"/>
+  <circle cx="128" cy="74" r="16" fill="#38BDF8" opacity="0.85"/>
+  <circle cx="182" cy="74" r="19" fill="url(#dot-cool)"/>
+
+  <!-- Row 2 -->
+  <circle cx="74" cy="128" r="16" fill="#38BDF8" opacity="0.72"/>
+  <circle cx="128" cy="128" r="19" fill="url(#dot-cool)"/>
+  <circle cx="182" cy="128" r="16" fill="#818CF8" opacity="0.88"/>
+
+  <!-- Row 3: leading dotfile "." hero dot + trailing dots -->
+  <circle cx="74" cy="182" r="22" fill="url(#dot-warm)"/>
+  <circle cx="128" cy="182" r="15" fill="#818CF8" opacity="0.78"/>
+  <circle cx="182" cy="182" r="14" fill="#334155"/>
+</svg>
