@@ -5,7 +5,24 @@ description: Use when doing any creative work - creating features, building comp
 
 # Shape: Ideas Into Approved Designs
 
+## Step 0: Harness Bootstrap
+
+If `# Cybernetic SDLC Harness` (`HARNESS.md`) or the active provider profile (`PROVIDERS.md`) is not already loaded in this session, read `../_harness/HARNESS.md` and `../_harness/PROVIDERS.md` (or `../../HARNESS.md` and `../../PROVIDERS.md`) relative to this skill's directory before acting.
+
+**Context-scoped effort ceiling:** Non-council work, including driver sessions, defaults, advisory/design work, task-reviewer, fixing and testing, must never request or inherit effort above `high`. Only runtime council reviewer-a/b/c seats and fresh captain rulings may use profile-configured `xhigh`; council is the only skill permitting above high, with maximum `xhigh`. `max`, `ultra`, `ultrathink`, `ultracode`, and equivalent higher levels are forbidden everywhere. Verify provider capabilities before dispatch; use explicit provider-native options from `PROVIDERS.md`. Models without `xhigh` support use explicit `high` in council. Unknown/unsafe defaults require an explicit safe option or an unreachable rung; non-council defaults must be verified at most `high`. Shared reviewer contracts do not grant task reviews the council exception. Invoking a skill never changes the driver session or its ceiling.
+
+## Profile-driven draft handoff
+
+**Worker recursion guard:** If already executing a `designer` or `planner` draft brief, perform only the scoped read-only draft directly and return draft text + decisions. No repository edits, commits, execution, child delegation or recursive skill invocation; skip this skill's driver gates and downstream handoffs.
+
+After context exploration and clarification, before proposing approaches, the driver reads `../dispatch/SKILL.md` **Draft Delegation Adapter** and executes its procedure for `designer` from the active `PROVIDERS.md`. The Draft Delegation Adapter first resolves the effective `risk_tier`: `T1` uses a concise driver-authored draft, `T2` delegates when the complexity threshold is met, and `T3` uses full profile-driven delegation. When the adapter says delegation is required and the role exists, it is mandatory, not an advisory recommendation or a session switch. A tier-directed driver draft or an absent role uses the legacy driver path; unavailable required configured rungs do not. When delegating, ask the worker for 2–3 approaches with trade-offs and a recommendation, then a design covering architecture, data flow, errors, testing, assumptions and glossary/ADR proposals. Supply the relevant context and constraints; do not delegate conversation or the workflow.
+
+The driver reads/applies the returned draft against canonical docs and owns conversation, approvals, artifact edits/commits, self-review and phase advancement. Under shape, domain/module guidance can be included in the same designer brief; do not dispatch a second worker for the same draft. A new substantive design question may use a separate scoped draft. In design-it-twice, the alternatives are the design draft dispatches, not an extra duplicate draft.
+
+
 Turn ideas into validated specs through collaborative dialogue. Understand the project, ask questions one at a time, present the design, get approval (or record auto-approval when `auto-approve: true` is set), then hand off to planning.
+
+**Standalone usability:** works standalone across all supported hosts and providers without requiring `oneshot-state.md` or a full `oneshot` run.
 
 <HARD-GATE>
 Do NOT invoke any implementation skill, write any code, scaffold any project, or take any implementation action until a design has been presented and the user has approved it. This applies to EVERY project regardless of perceived simplicity. Exception: when auto-approve is set, the design is recorded as auto-approved and the gate is satisfied.

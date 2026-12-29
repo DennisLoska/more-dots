@@ -1,5 +1,7 @@
 # Implementer Subagent Prompt Template
 
+**Context-scoped effort ceiling:** Non-council work, including driver sessions, defaults, advisory/design work, task-reviewer, fixing and testing, must never request or inherit effort above `high`. Only runtime council reviewer-a/b/c seats and fresh captain rulings may use profile-configured `xhigh`; council is the only skill permitting above high, with maximum `xhigh`. `max`, `ultra`, `ultrathink`, `ultracode`, and equivalent higher levels are forbidden everywhere. Verify provider capabilities before dispatch; use explicit provider-native options from `PROVIDERS.md`. Models without `xhigh` support use explicit `high` in council. Unknown/unsafe defaults require an explicit safe option or an unreachable rung; non-council defaults must be verified at most `high`. Shared reviewer contracts do not grant task reviews the council exception. Invoking a skill never changes the driver session or its ceiling.
+
 Use this template when dispatching an implementer subagent.
 
 ```
@@ -27,6 +29,7 @@ dispatch through the AGENTS.md Dispatch Adapter: role `implementer` for standard
     [Scene-setting: where this fits, dependencies, architectural context]
 
     Domain vocabulary: <glossary terms this task must honor, or "none">
+    Runtime handle path: <driver-supplied durable absolute path, e.g. <driver-git-dir>/info/runtime-resources/<run-id>/<task-id>.log (required for worktree isolation; otherwise default to $(git rev-parse --git-dir)/info/runtime-resources/<run-id>/<task-id>.log)>
 
     ## Before You Begin
 
@@ -47,6 +50,8 @@ dispatch through the AGENTS.md Dispatch Adapter: role `implementer` for standard
     4. If `Parallel: true` (Dispatch mode): leave all changes STAGED, do not commit, and note `staged-uncommitted` in your receipt. If `Parallel: false`: make one conventional commit (feat|fix|refactor|test|chore(scope): subject, max 50 chars) committing `tester` tests and your implementation together, and never push.
     5. Self-review (see below)
     6. Report back
+
+    Runtime resources: persist any acquired `runtime_resource:` handle records outside the working tree at the driver-supplied `Runtime handle path` when provided (required under `isolation: "worktree"`; otherwise under `$(git rev-parse --git-dir)/info/runtime-resources/`, e.g., `<run-id>/<task-id>.log`; never inside the working tree or committed) and tear down run-owned resources no longer needed before returning.
 
     Work from: [directory] (current checkout or worktree on the feature branch)
 
@@ -117,6 +122,7 @@ dispatch through the AGENTS.md Dispatch Adapter: role `implementer` for standard
     - What you tested and test results
     - Files changed
     - Self-review findings (if any)
+    - **Runtime cleanup:** verified cleanup evidence, explicitly retained resources, or BLOCKED with remaining owned handles ("none active" if no runtime resources remain)
     - Any issues or concerns (including any stated reason if a `tester` test was adjusted)
 
     Use DONE_WITH_CONCERNS if you completed the work but have doubts about correctness.

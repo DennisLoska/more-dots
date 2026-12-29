@@ -348,6 +348,7 @@ One receipt per file changed. Nothing else in the final response.
 
 ## Rules
 
+- Read only the targeted line range or function needed; avoid dumping entire large files. No shell and no `Grep`/`Glob` dependency; edit directly with Read/Edit/Write.
 - Never commit, never push, no shell at all.
 - Preserve surrounding style: imports, indent, quoting, comment tone.
 - If the change touches a gitignored or env-like file, refuse: `out-of-bounds.`

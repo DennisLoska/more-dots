@@ -1,11 +1,13 @@
 # Spec Compliance Reviewer Prompt Template
 
+**Context-scoped effort ceiling:** Non-council work, including driver sessions, defaults, advisory/design work, task-reviewer, fixing and testing, must never request or inherit effort above `high`. Only runtime council reviewer-a/b/c seats and fresh captain rulings may use profile-configured `xhigh`; council is the only skill permitting above high, with maximum `xhigh`. `max`, `ultra`, `ultrathink`, `ultracode`, and equivalent higher levels are forbidden everywhere. Verify provider capabilities before dispatch; use explicit provider-native options from `PROVIDERS.md`. Models without `xhigh` support use explicit `high` in council. Unknown/unsafe defaults require an explicit safe option or an unreachable rung; non-council defaults must be verified at most `high`. Shared reviewer contracts do not grant task reviews the council exception. Invoking a skill never changes the driver session or its ceiling.
+
 Use this template when dispatching a spec compliance reviewer subagent.
 
 **Purpose:** verify the implementer built what was requested (nothing more, nothing less)
 
 ```
-dispatch through the AGENTS.md Dispatch Adapter (ad-hoc, NOT a seat): role `task-reviewer` from the active provider profile (`PROVIDERS.md`), skipping any rung whose family wrote the code or `tester` red tests for that task unless every non-author family is unreachable on a standalone single-family host (`degraded task-review: single-family host (<family>)`, per `AGENTS.md` Routing Rules, author independence; never for exhausted quota or soft-cap). ALWAYS name a rung. Never let a subagent inherit the driver's model by omission; follow the AGENTS.md Dispatch Adapter rules for `task-reviewer` (no contract line, explicit `Rung:` line). Fresh subagent per review, fresh context per round.
+dispatch through the AGENTS.md Dispatch Adapter (ad-hoc, NOT a seat): role `task-reviewer` from the active provider profile (`PROVIDERS.md`), without author-model or family exclusions. Record unavailable review as skipped after configured fallback attempts; actual findings and green verification remain required. ALWAYS name a rung. Never let a subagent inherit the driver's model by omission; follow the AGENTS.md Dispatch Adapter rules for `task-reviewer` (no contract line, explicit `Rung:` line). Fresh subagent per review, fresh context per round.
   description: "Review spec compliance for Task N"
   prompt: |
     You are reviewing whether an implementation matches its specification.

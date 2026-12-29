@@ -73,6 +73,7 @@ EXCLUDES=(
   "state"
   "plugins"
   "skills/synced"
+  "skills/.trash"
   "/file-history"
   "/debug"
   "/plans"

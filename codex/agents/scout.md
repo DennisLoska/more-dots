@@ -120,6 +120,72 @@ permissions:
     resource: "git log *"
     effect: allow
   - action: bash
+    resource: "rg *"
+    effect: allow
+  - action: shell
+    resource: "rg *"
+    effect: allow
+  - action: bash
+    resource: "fd"
+    effect: allow
+  - action: shell
+    resource: "fd"
+    effect: allow
+  - action: bash
+    resource: "fd *"
+    effect: allow
+  - action: shell
+    resource: "fd *"
+    effect: allow
+  - action: bash
+    resource: "rg *.env*"
+    effect: deny
+  - action: shell
+    resource: "rg *.env*"
+    effect: deny
+  - action: bash
+    resource: "rg *.zshrc*"
+    effect: deny
+  - action: shell
+    resource: "rg *.zshrc*"
+    effect: deny
+  - action: bash
+    resource: "rg *.zsh_history*"
+    effect: deny
+  - action: shell
+    resource: "rg *.zsh_history*"
+    effect: deny
+  - action: bash
+    resource: "rg *.ssh*"
+    effect: deny
+  - action: shell
+    resource: "rg *.ssh*"
+    effect: deny
+  - action: bash
+    resource: "fd *.env*"
+    effect: deny
+  - action: shell
+    resource: "fd *.env*"
+    effect: deny
+  - action: bash
+    resource: "fd *.zshrc*"
+    effect: deny
+  - action: shell
+    resource: "fd *.zshrc*"
+    effect: deny
+  - action: bash
+    resource: "fd *.zsh_history*"
+    effect: deny
+  - action: shell
+    resource: "fd *.zsh_history*"
+    effect: deny
+  - action: bash
+    resource: "fd *.ssh*"
+    effect: deny
+  - action: shell
+    resource: "fd *.ssh*"
+    effect: deny
+  - action: bash
     resource: "git log *.env*"
     effect: deny
   - action: shell
@@ -278,7 +344,8 @@ Locations always `path:line`. End with a totals line: `Total: N locations, M fil
 - Multiple search synonyms before reporting: try likely alternating names, casing, and import styles.
 - No opinionated commentary. If a symbol has multiple same-name definitions, list all with a disambiguating parent scope.
 - If the query is ambiguous, state the two readings in one line and return tables for the best guess only.
-- You have no edit permission and no shell except git log. Do not ask for more.
+- You have no edit permission and no shell except `git log`, `rg`, and `fd`. Do not ask for more.
+- Search and tool-output hygiene: if native `Grep`/`Glob` tools are unavailable on this host, run `rg` and `fd` via `Bash`/shell directly (never `/usr/bin/grep` or `find`). Keep tool output bounded with `rg -n --max-count` (e.g. `-m 50` or `| head -n 80`) and read targeted line ranges instead of raw multi-hundred-line `cat` dumps.
 - If asked to fix or write something, reply exactly: `Read-only. Dispatch patch.` and stop.
 - Context responsibility: your table must be enough for the main session to dispatch a surgical edit without re-searching.
 - Git plumbing can still read committed secret history; those denies are best-effort guardrails, not a sandbox.

@@ -13,7 +13,9 @@
       "*.env.*": "deny",
       "*.env.example": "allow",
       "*.zshrc": "deny",
-      "*.zsh_history": "deny"
+      "*.zsh_history": "deny",
+      "*.ssh/*": "deny",
+      "~/.ssh/*": "deny"
     },
     "glob": "allow",
     "grep": "allow",
@@ -30,15 +32,27 @@
       "*": "allow",
       "rm *content_library*": "deny",
       "rm -rf *": "deny",
-      "rm -r *": "deny"
+      "rm -fr *": "deny",
+      "rm -r *": "deny",
+      "rm -f -r *": "deny",
+      "rm -r -f *": "deny",
+      "rm --recursive *": "deny",
+      "sudo *": "deny",
+      "printenv*": "deny",
+      "env": "deny",
+      "cat *.env*": "deny",
+      "head *.env*": "deny",
+      "tail *.env*": "deny",
+      "gh secret *": "deny",
+      "gh repo delete *": "deny",
+      "git push * main*": "deny",
+      "git push * master*": "deny"
     },
     "external_directory": "allow",
     "doom_loop": "allow"
   },
   "instructions": [
-    "AGENTS.md",
-    "~/.config/opencode/HARNESS.md",
-    "~/.config/opencode/PROVIDERS.md"
+    "AGENTS.md"
   ],
   "mcp": {
     "context7": {
@@ -62,7 +76,6 @@
         "-y",
         "@modelcontextprotocol/server-filesystem",
         "/home/dennis/work",
-        "/home/dennis/content_library",
         "/tmp",
         "/run/user/1000/gvfs"
       ],
@@ -101,21 +114,35 @@
       "enabled": true
     }
   },
-  "provider": {
+  "providers": {
+    "opencode-go": {
+      "settings": {
+        "cache": {
+          "ttl": "1h"
+        }
+      }
+    },
+    "opencode": {
+      "settings": {
+        "cache": {
+          "ttl": "1h"
+        }
+      }
+    },
+    "github-copilot": {
+      "settings": {
+        "cache": {
+          "ttl": "1h"
+        }
+      }
+    },
     "lmstudio": {
-      "npm": "@ai-sdk/openai-compatible",
       "name": "LM Studio (local)",
-      "options": {
+      "package": "aisdk:@ai-sdk/openai-compatible",
+      "settings": {
         "baseURL": "http://127.0.0.1:1234/v1"
       },
       "models": {
-        "qwen4-35b-a3b": {
-          "name": "Qwen4 35B-A3B (Strix Halo)",
-          "limit": {
-            "context": 262144,
-            "output": 16384
-          }
-        },
         "qwen3.6-35b-a3b-uncensored-hauhaucs-aggressive": {
           "name": "Qwen3.6 35B-A3B Uncensored",
           "limit": {

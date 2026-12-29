@@ -1,7 +1,6 @@
 ---
 description: Surgical 1-2 file editor. Use after scout located the exact spot. Typo fixes, single-function rewrites, mechanical renames. Refuses anything bigger.
 mode: subagent
-model: opencode-go/deepseek-v4.1-flash#high
 permissions:
   - action: read
     resource: "*"
@@ -349,6 +348,7 @@ One receipt per file changed. Nothing else in the final response.
 
 ## Rules
 
+- Read only the targeted line range or function needed; avoid dumping entire large files. No shell and no `Grep`/`Glob` dependency; edit directly with Read/Edit/Write.
 - Never commit, never push, no shell at all.
 - Preserve surrounding style: imports, indent, quoting, comment tone.
 - If the change touches a gitignored or env-like file, refuse: `out-of-bounds.`

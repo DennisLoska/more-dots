@@ -37,6 +37,7 @@
 /claude/rm-guard/
 /claude/cc-plugin-buddy/
 /claude/stats-cache.json
+/claude/skills/.trash/
 /codex/archived_sessions/
 /codex/session_index.jsonl
 /codex/session_index.jsonl.lock

@@ -1,5 +1,7 @@
 # Tester Subagent Prompt Template (Red Step)
 
+**Context-scoped effort ceiling:** Non-council work, including driver sessions, defaults, advisory/design work, task-reviewer, fixing and testing, must never request or inherit effort above `high`. Only runtime council reviewer-a/b/c seats and fresh captain rulings may use profile-configured `xhigh`; council is the only skill permitting above high, with maximum `xhigh`. `max`, `ultra`, `ultrathink`, `ultracode`, and equivalent higher levels are forbidden everywhere. Verify provider capabilities before dispatch; use explicit provider-native options from `PROVIDERS.md`. Models without `xhigh` support use explicit `high` in council. Unknown/unsafe defaults require an explicit safe option or an unreachable rung; non-council defaults must be verified at most `high`. Shared reviewer contracts do not grant task reviews the council exception. Invoking a skill never changes the driver session or its ceiling.
+
 Use this template when dispatching the `tester` seat agent to write failing tests (the TDD red step) for a plan task that introduces or changes behaviour. Mechanical tasks with no new behaviour to test skip `tester` and dispatch `implementer` directly.
 
 ```
@@ -23,6 +25,7 @@ dispatch through the AGENTS.md Dispatch Adapter: role `tester` (seat model and e
     [Scene-setting: where this fits, dependencies, architectural context]
 
     Domain vocabulary: <glossary terms this task must honor, or "none">
+    Runtime handle path: <driver-supplied durable absolute path, e.g. <driver-git-dir>/info/runtime-resources/<run-id>/<task-id>.log (required for worktree isolation; otherwise default to $(git rev-parse --git-dir)/info/runtime-resources/<run-id>/<task-id>.log)>
 
     ## Your Job
 
@@ -38,7 +41,10 @@ dispatch through the AGENTS.md Dispatch Adapter: role `tester` (seat model and e
        - **Files:** test file paths written
        - **Command:** exact test command run
        - **Result:** concise failure excerpt proving the tests fail for the right reason
+       - **Runtime cleanup:** verified cleanup evidence, explicitly retained resources, or BLOCKED with remaining owned handles ("none active" if no runtime resources remain)
        - **Notes:** any concerns or "none"
+
+    Runtime resources: persist any acquired `runtime_resource:` handle records outside the working tree at the driver-supplied `Runtime handle path` when provided (required under `isolation: "worktree"`; otherwise under `$(git rev-parse --git-dir)/info/runtime-resources/`, e.g., `<run-id>/<task-id>.log`; never inside the working tree or committed) and clean up verification/test-only resources before returning.
 
     Work from: [directory] (current checkout or worktree on the feature branch)
 ```

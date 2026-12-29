@@ -5,6 +5,21 @@ description: Use when you have a spec or requirements for a multi-step task, bef
 
 # Plan: Specs Into Bite-Sized Tasks
 
+## Step 0: Harness Bootstrap
+
+If `# Cybernetic SDLC Harness` (`HARNESS.md`) or the active provider profile (`PROVIDERS.md`) is not already loaded in this session, read `../_harness/HARNESS.md` and `../_harness/PROVIDERS.md` (or `../../HARNESS.md` and `../../PROVIDERS.md`) relative to this skill's directory before acting.
+
+**Context-scoped effort ceiling:** Non-council work, including driver sessions, defaults, advisory/design work, task-reviewer, fixing and testing, must never request or inherit effort above `high`. Only runtime council reviewer-a/b/c seats and fresh captain rulings may use profile-configured `xhigh`; council is the only skill permitting above high, with maximum `xhigh`. `max`, `ultra`, `ultrathink`, `ultracode`, and equivalent higher levels are forbidden everywhere. Verify provider capabilities before dispatch; use explicit provider-native options from `PROVIDERS.md`. Models without `xhigh` support use explicit `high` in council. Unknown/unsafe defaults require an explicit safe option or an unreachable rung; non-council defaults must be verified at most `high`. Shared reviewer contracts do not grant task reviews the council exception. Invoking a skill never changes the driver session or its ceiling.
+
+## Profile-driven draft handoff
+
+**Worker recursion guard:** If already executing a `designer` or `planner` draft brief, perform only the scoped read-only draft directly and return draft text + decisions. No repository edits, commits, execution, child delegation or recursive skill invocation; skip this skill's driver gates and downstream handoffs.
+
+After reading the approved spec and mapping relevant files, before decomposing tasks, the driver reads `../dispatch/SKILL.md` **Draft Delegation Adapter** and executes its procedure for `planner` from the active `PROVIDERS.md`. The Draft Delegation Adapter first resolves the effective `risk_tier`: `T1` uses a concise driver-authored plan, `T2` delegates when the complexity threshold is met, and `T3` uses full profile-driven delegation. When the adapter says delegation is required and the role exists, it is mandatory, not an advisory recommendation or a session switch. A tier-directed driver draft or an absent role uses the legacy driver path; unavailable required configured rungs do not. When delegating, ask the worker for a complete implementation-plan draft in this skill’s header and task format, exact paths, test/code steps, commands, expected results and commit points; no placeholders. Supply the relevant context and constraints; do not delegate conversation or the workflow.
+
+The driver reads/applies the returned draft against canonical docs and owns conversation, approvals, artifact edits/commits, self-review and phase advancement. Plan returns to oneshot after drafting; the planner never invokes dispatch or executes its plan.
+
+
 ## Overview
 
 Write comprehensive implementation plans assuming the engineer has zero context for the codebase and questionable taste. Document everything they need: which files each task touches, code, testing, docs to check, how to verify. Deliver the whole thing as bite-sized tasks. DRY. YAGNI. TDD. Frequent commits.
@@ -12,6 +27,8 @@ Write comprehensive implementation plans assuming the engineer has zero context 
 Assume a skilled developer who knows almost nothing about the toolset or problem domain, and who doesn't know good test design.
 
 **Announce at start:** "I'm using the plan skill to create the implementation plan."
+
+**Standalone usability:** works standalone across all supported hosts and providers without requiring `oneshot-state.md` or a full `oneshot` run.
 
 **Context:** work happens on the active feature branch in the current checkout or git worktree.
 
@@ -31,7 +48,7 @@ Before defining tasks, map which files get created or modified and what each one
 - Files that change together live together. Split by responsibility, not by technical layer.
 - In existing codebases, follow established patterns. Don't unilaterally restructure, but if a file being modified has grown unwieldy, including a split in the plan is reasonable.
 
-This structure drives task decomposition. Each task should produce self-contained changes that make sense independently.
+This structure drives task decomposition. Each task should produce self-contained changes that make sense independently. Group related small edits into cohesive tasks rather than micro-task sprawl, and note when a 1-2 file mechanical, CSS, copy, config, or rename task needs no test run so `dispatch` can route it to `patch`.
 
 ## Bite-Sized Task Granularity
 
@@ -155,7 +172,7 @@ For standalone use only, offer the execution choice after saving the plan:
 
 **Dispatched chosen:**
 - **REQUIRED SKILL:** invoke the dispatch skill via the skill tool
-- Fresh subagent per task + two-stage review
+- Fresh subagent per task + full T3-equivalent two-stage review and final task review outside an active oneshot run; otherwise follow the effective risk tier.
 
 **Inline chosen:**
 - Execute in batches with a review checkpoint after each batch
