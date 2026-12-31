@@ -1,4 +1,4 @@
-# Cybernetic SDLC Harness
+# Kaiba - Cybernetic SDLC Harness
 
 `PROVIDERS.md` selects dispatch models/options; this file owns contracts.
 

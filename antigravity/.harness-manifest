@@ -1,4 +1,4 @@
-# harness 4071feb
+# harness 3051831
 # profile quad
 # pm github
 agents/implementer-deep.md
@@ -35,6 +35,11 @@ skills/plan/SKILL.md
 skills/shape/SKILL.md
 skills/tdd/SKILL.md
 skills/verify/SKILL.md
+skills/babysit/references/commands-and-templates.md
+skills/babysit/SKILL.md
+skills/kaiba/SKILL.md
+skills/kaiba/references/templates.md
+bin/epic-gate
 HARNESS.md
 NOTICE
 LICENSE

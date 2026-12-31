@@ -1,6 +1,6 @@
 # Babysit Reference: Commands & Templates
 
-Provider-agnostic shell commands, GitHub REST fallbacks, and child-thread launch templates for `babysit`.
+Shell commands, GitHub REST fallbacks, and child-thread templates for `babysit`. Everything here works without `epic-gate`, except where a command names it.
 
 ## 1. Host Resource & Runaway Process Probes
 
@@ -8,19 +8,46 @@ Run before launching parallel waves and on every 3-5 minute watchdog tick:
 
 ```bash
 free -h && uptime && nproc
+df -P /tmp "${TMPDIR:-/tmp}"
 ```
 
-Optional GPU check when GPU workloads (ComfyUI, AI Toolkit, LM Studio) share the machine:
+Postgres, only when a target needs it. The states match `epic-gate` and Kaiba mission control:
+
+```bash
+pg_state() {
+  command -v pg_isready >/dev/null 2>&1 || { echo unknown; return; }
+  local status=0
+  pg_isready -q -t 3 || status=$?
+  case "$status" in
+    0) echo accepting ;;
+    1) echo rejecting ;;
+    2) echo no-response ;;
+    *) echo unknown ;;
+  esac
+}
+pg_state
+```
+
+Leases held on this host, when `epic-gate` is installed:
+
+```bash
+epic-gate lease list
+```
+
+Optional GPU check on a host with an NVIDIA GPU that other workloads share:
 
 ```bash
 nvidia-smi --query-gpu=name,memory.used,memory.free,utilization.gpu --format=csv,noheader
 ```
 
-If host enters **Red** pressure (`available RAM < 10 GiB` or `load > nproc`), inspect top memory/CPU consumers before spawning more threads:
+If the host enters **Red** pressure (RAM `< 10 GiB`, load `> nproc`, or temp disk `>= 80%`), inspect top memory/CPU consumers before spawning more threads:
 
 ```bash
 ps -eo pid,ppid,%cpu,%mem,etime,comm --sort=-%mem | head -n 15
+du -xsh "${TMPDIR:-/tmp}"/* 2>/dev/null | sort -rh | head -n 15
 ```
+
+Stop or delete only what this run started or created.
 
 ---
 
@@ -68,7 +95,7 @@ Never infer green when `fetched != total_count` or when expected workflow jobs n
 # List runs for current PR head
 gh run list --commit "$sha" --json databaseId,name,status,conclusion,workflowName,url
 
-# Read failed step logs first (use T3 ci_logs when available)
+# Read failed step logs first (use ci_logs when available)
 gh run view <run-id> --log-failed | tail -n 120
 
 # Rerun ONLY failed jobs, at most ONCE per check after commenting with log evidence
@@ -89,7 +116,7 @@ gh run cancel <stale-run-id>
 ### Head-Locked Squash Merge
 
 ```bash
-# Use T3 pull_request_merge when available; otherwise:
+# Use pull_request_merge when available. Run the merge gate of section 6 first.
 gh pr merge <num> --squash --match-head-commit "$sha"
 ```
 
@@ -112,25 +139,29 @@ Only launch downstream upgrade threads once `npm view <package-name>@<version> v
 
 ---
 
-## 4. T3 Code Child-Thread Launch Prompt Template
+## 4. Child-Thread Launch Prompt Template
 
-Embed these clauses into every `t3_thread_launch` prompt so child threads never stall on hung reviewers, ignore merge rules, or violate user constraints:
+For threads outside an epic, embed these clauses into every launch prompt so child threads never stall on hung reviewers, ignore merge rules, or violate user constraints:
 
 ```markdown
 ## Execution & Orchestration Rules (MANDATORY)
-- **Autonomy:** Full auto mode. Do not pause for interactive approval gates.
-- **Model constraints:** <exact user constraint, e.g. "Implementation: Gemini Neon only. Council: Gemini Neon + GPT-6.3 Astra (NO Opus).">
-- **Anti-stall breaker:** Never wait more than 10 minutes on any hung, dropped, or rate-limited delegate or council reviewer seat (especially a seat stuck in `starting` > 3 min). Cancel the hung delegate via `task_cancel` and fall back to healthy seats / degraded single-seat review rather than blocking.
-- **Review cap:** Max 3 council rounds (absolute max 5 only for critical correctness, security, or data-loss bugs). Defer remaining non-blocking style/follow-up nits to `## Backlog` so they can be filed as tracking issues after merge.
+- **Autonomy:** Do not pause for interactive planning gates. This never authorizes a merge, release or deployment.
+- **Models:** route by role through `PROVIDERS.md`. User constraints, verbatim: <constraints or "none">.
+- **Scope:** max 2 PRs. Report further work as a new issue.
+- **No permission tokens:** do not ask for or wait for one. Report a missing capability as a blocker.
+- **Anti-stall breaker:** Never wait more than 10 minutes on any hung, dropped, or rate-limited delegate or council reviewer seat (cancel a delegate that has not started after 45 seconds). Cancel it and fall back to healthy seats / degraded single-seat review rather than blocking.
+- **Review cap:** Max 3 council rounds (absolute max 5 only for critical correctness, security, or data-loss bugs). Defer remaining non-blocking style/follow-up nits to `## Backlog` so they can be filed after merge.
 - **CI & PR rules:**
   - Verify all local checks before pushing.
-  - Link the PR immediately via `link_pull_request`.
+  - Link the PR immediately via `link_pull_request` where available.
   - Check whether this repo has applicable CI workflows before calling `watch_pull_request`; do not watch a PR when zero CI workflows apply.
-  - On merge conflicts or `BEHIND` state, rebase onto fresh `origin/<default>`, re-verify, and push.
-- **Merge & deploy ownership:**
-  - <Choose ONE:>
-    - **Coordinator-owned merge (same-repo parallel wave):** Leave the PR open in ready-to-merge state (green CI + council PASS) and return PR URL, head SHA, verification/council evidence, and any blockers. Do NOT merge directly.
-    - **Self-merge (independent repo):** Once CI is green on the exact reviewed HEAD SHA and council passes, squash-merge with `--match-head-commit <sha>`, file `## Backlog` items as issues, unwatch the PR, and <deploy/restart instructions OR "do NOT restart live services">.
+  - On merge conflicts or `BEHIND` state, rebase onto fresh `origin/<default>` only if you merge this PR yourself or the coordinator asks for it. Then, in this order: verify, push, CI green, fresh review of the new HEAD.
+- **Merge, release & deploy ownership:**
+  - <Choose ONE. Use the first unless the user explicitly authorized merging:>
+    - **Keep PR open (merge not authorized):** Stop at ready-to-merge. Return PR URL, head SHA, verification/council evidence, and any blockers.
+    - **Coordinator-owned merge (same-repo parallel wave):** Leave the PR open in ready-to-merge state (green CI + council PASS) and return the same. Do NOT merge directly.
+    - **Self-merge (independent repo, merge explicitly authorized):** Once CI is green on the exact reviewed HEAD SHA and council passes, run the merge gate <paste section 6, with the absolute `epic-gate` path if installed> and squash-merge with `--match-head-commit <sha>`. Then file `## Backlog` items per `backlog_tracker` (default `github`; `none` leaves them in the PR) and unwatch the PR.
+  - Release: <authorized: exact scope | NOT authorized: no release PR, no version tag>. Deploy and restarts: <authorized: exact steps | NOT authorized>.
 ```
 
 ---
@@ -156,3 +187,63 @@ Run only when deployment/service restart was requested (skip completely if user 
    systemctl --user is-active <unit>
    curl -fsSI --max-time 5 <health-or-root-url> | head -n 5
    ```
+
+---
+
+## 6. Merge Gate
+
+Set `repo`, `pr`, `default` and an `owner` that is unique on the host, such as the thread ID. Resolve `sha` as in section 2 and confirm that it is the commit you verified.
+
+### With `epic-gate`
+
+```bash
+epic-gate lease acquire repo-release --scope "$repo" --owner "$owner"
+epic-gate pre-merge --repo "$repo" --pr "$pr" --head "$sha" --owner "$owner"
+gh pr merge "$pr" --repo "$repo" --squash --match-head-commit "$sha"
+epic-gate lease release repo-release --scope "$repo" --owner "$owner"
+```
+
+Run each command only when the one before it exits with 0. Once the lease is held, always release it. In an epic, add `--epic "$epic"` to all three `epic-gate` commands and `--issue "$key"` to `pre-merge`.
+
+### Plain-shell fallback
+
+Only when `epic-gate` cannot be found. Run it inside a checkout of the target repo. The lock covers every worktree of that clone, not other clones or hosts.
+
+```bash
+lock="$(git rev-parse --path-format=absolute --git-common-dir)/info/babysit-merge.lock"
+
+merge_lock() {
+  mkdir -p "$(dirname "$lock")"
+  if mkdir "$lock" 2>/dev/null; then
+    printf '%s\n' "$owner" >"$lock/owner"
+  else
+    echo "merge lock held by $(cat "$lock/owner" 2>/dev/null || echo unknown)" >&2
+    return 3
+  fi
+}
+
+merge_unlock() {
+  [ "$(cat "$lock/owner" 2>/dev/null)" = "$owner" ] || return 1
+  rm -- "$lock/owner" && rmdir -- "$lock"
+}
+
+pre_merge() {
+  local view
+  view="$(gh pr view "$pr" --repo "$repo" --json state,isDraft,headRefOid,mergeable,mergeStateStatus,body)" || return 6
+  [ "$(jq -r .headRefOid <<<"$view")" = "$sha" ] || { echo "remote HEAD moved" >&2; return 5; }
+  jq -e '.state == "OPEN" and (.isDraft | not) and .mergeable == "MERGEABLE"
+    and (.mergeStateStatus | IN("CLEAN", "HAS_HOOKS"))' <<<"$view" >/dev/null ||
+    { echo "not mergeable" >&2; return 1; }
+  jq -e '.body // "" | test("(^|\n)## (verification|test plan)"; "i")' <<<"$view" >/dev/null ||
+    { echo "no evidence section" >&2; return 1; }
+}
+```
+
+Then, in order:
+
+1. `merge_lock`. On 3, wait for the next tick. A lock whose owner is gone is reported to the user, never removed on a guess.
+2. `pre_merge`.
+3. The check-run and commit-status queries of section 2: `fetched` equals `total_count`, `incomplete` is 0, `failed` is empty, and the combined status is not `failure` or `pending` while `total_count` is above 0. Zero checks count as green only when no workflow applies to this PR.
+4. The review: council PASS on `$sha`, a documented exemption, or an explicit waiver by the user.
+5. `gh pr merge "$pr" --repo "$repo" --squash --match-head-commit "$sha"`.
+6. `merge_unlock`, on failure too.

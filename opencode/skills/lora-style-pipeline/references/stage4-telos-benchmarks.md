@@ -2,10 +2,10 @@
 
 ## 1. Live Telos Service & Database Reference
 
-- **Service:** `telos-live.service` (`http://0.0.0.0:3002`, Tailscale `http://100.79.86.17:3002`). **NEVER restart this service during or after runs.**
+- **Service:** `telos-live.service` (`http://0.0.0.0:3002`, Tailscale `http://$(tailscale ip -4):3002`). **NEVER restart this service during or after runs.**
 - **Working directory:** `/home/dennis/work/telos/app`
 - **Database:** `postgres://postgres:postgres@127.0.0.1:5432/telos`
-- **Primary user ID:** `56f8851c-d144-4aa5-9cd1-01d8524ff43d` (`Of Sorrows`)
+- **Primary user ID:** `user_id` in `~/.config/telos/live.conf` (private: never write the value into a skill or repo)
 - **Core tables:**
   - `image_styles` (`slug`, `title`, `description`, `hint`, `loras`, `workflow_config`, `example_prompts`, `active_version_number`, `tier`, `preview_file`)
   - `image_style_versions` (`style_slug`, `version_number`, `description`, `hint`, `loras`, `example_prompts`)
@@ -19,7 +19,7 @@
 
 Run TypeScript orchestration scripts directly via Bun without restarting `telos-live.service`:
 ```bash
-cd /home/dennis/work/telos/app && /home/dennis/.bun/bin/bun run --env-file=.env /path/to/runner.ts --user-id 56f8851c-d144-4aa5-9cd1-01d8524ff43d
+cd /home/dennis/work/telos/app && /home/dennis/.bun/bin/bun run --env-file=.env /path/to/runner.ts --user-id "$(sed -n 's/^user_id=//p' ~/.config/telos/live.conf)"
 ```
 
 ### Sanctioned Telos Library Imports

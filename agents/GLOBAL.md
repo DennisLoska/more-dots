@@ -20,6 +20,7 @@ trigger: always_on
 
 - `/tmp` is RAM, not disk, and all agents share it. Each user can use 50 GiB of it. At that limit writes fail with `EDQUOT` / `Disk quota exceeded` although `df` still shows free space: 80% used in `df -h /tmp` means full.
 - Prefer disk for temporary files: `mkdir -p ~/.cache/agent-tmp/<task>`, and set `TMPDIR` to it for commands that write a lot. Always use it for repo checkouts, `node_modules`, build output, media, downloads, datasets and archives. If a test refuses a temp folder inside the home folder (flux does), run that test with the default `/tmp`.
+- Put linked Git worktrees only in `~/.t3/worktrees/<project>/<name>` or `<repo>/.worktrees/<name>`. Flux refuses the whole nightly backup when a repo has a registered worktree anywhere else. After renaming or moving a repo, run `git worktree repair` and update its Flux manifest entry.
 - Use `/tmp` only for small, short-lived files, and for test databases that commit often (default SQLite commits are about 300x slower on this disk).
 - Cleanup runs daily at about 04:30 (`dev-cache-cleanup.timer`): files unchanged for 24 hours go from `/tmp`, and for 7 days from `~/.cache/agent-tmp`. Never keep the only copy of anything there. Commit and push work, and put results that must stay in the project.
 - Node, Jest, Playwright and Metro caches in `/tmp` are links to `~/.cache/agent-tmp/cache`. Leave the links in place.
