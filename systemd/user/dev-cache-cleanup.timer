@@ -1,10 +1,13 @@
 [Unit]
-Description=Weekly dev cache cleanup (mise, uv, pip, cargo, /tmp)
+Description=Daily /tmp cleanup and weekly dev cache cleanup (mise, uv, pip, cargo)
 
 [Timer]
-OnCalendar=Sun *-*-* 04:30:00
+OnCalendar=*-*-* 04:30:00
 RandomizedDelaySec=30m
 Persistent=true
+# Also soon after login: /tmp is empty after a restart, and the cache links are gone.
+OnStartupSec=30s
+Unit=dev-cache-cleanup.service
 
 [Install]
 WantedBy=timers.target

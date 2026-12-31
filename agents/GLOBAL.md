@@ -12,8 +12,18 @@ trigger: always_on
 - Never run `sudo` unless explicitly requested in the current session.
 - Never run recursive or wildcard `rm` (`rm -rf`, `rm -fr`, `rm -r`, or wildcards in `~/content_library` or media dirs). Delete exact file paths one by one only after listing them.
 - Always ask before installing new packages (`npm`, `bun`, `pip`, etc.). Prefer `bun` over `npm`/`yarn`, `rg` over `grep`, and `fd` over `find`.
+- Run agent commands in `bash`, not `zsh`. Never stop `ssh-agent` processes: Git over SSH needs the one behind the SSH `IdentityAgent` setting.
 - Restart dev processes by port only (`fuser -k PORT/tcp`), never by process name (`pkill`, `killall`).
 - When asked to open a URL for the user to view, use `xdg-open "<url>"` (background, disowned), not an isolated automation browser. Reserve browser automation tools for debugging and testing.
+
+## Temporary Files (`flux`)
+
+- `/tmp` is RAM, not disk, and all agents share it. Each user can use 50 GiB of it. At that limit writes fail with `EDQUOT` / `Disk quota exceeded` although `df` still shows free space: 80% used in `df -h /tmp` means full.
+- Prefer disk for temporary files: `mkdir -p ~/.cache/agent-tmp/<task>`, and set `TMPDIR` to it for commands that write a lot. Always use it for repo checkouts, `node_modules`, build output, media, downloads, datasets and archives. If a test refuses a temp folder inside the home folder (flux does), run that test with the default `/tmp`.
+- Use `/tmp` only for small, short-lived files, and for test databases that commit often (default SQLite commits are about 300x slower on this disk).
+- Cleanup runs daily at about 04:30 (`dev-cache-cleanup.timer`): files unchanged for 24 hours go from `/tmp`, and for 7 days from `~/.cache/agent-tmp`. Never keep the only copy of anything there. Commit and push work, and put results that must stay in the project.
+- Node, Jest, Playwright and Metro caches in `/tmp` are links to `~/.cache/agent-tmp/cache`. Leave the links in place.
+- When a task ends, delete its large temporary files by exact path. On `EDQUOT`, move `TMPDIR` to `~/.cache/agent-tmp/<task>` and tell the user. Do not delete files of other tasks.
 
 ## Local Workstation Hardware & LM Studio (`flux`)
 

@@ -30,7 +30,7 @@
 
 | Path | Purpose |
 | --- | --- |
-| `.zshrc`, `.zsh_aliases`, `.profile` | Zsh environment, prompt, and shell aliases |
+| `.zshrc`, `.zshenv`, `.zsh_aliases`, `.profile` | Zsh environment, prompt, and shell aliases |
 | `.tmux.conf`, `ghostty/` | Tmux and Ghostty terminal configuration |
 | `nvim/`, `.vimrc` | Neovim (LazyVim) and Vim setup |
 | `mise/` | Runtime and tool version management (`config.toml`) |
@@ -38,7 +38,7 @@
 | `antigravity/`, `claude/`, `codex/`, `opencode/` | Synced AI coding agent configs, skills, and hooks |
 | `lmstudio/` | Sanitized LM Studio hardware, Vulkan backend, server, and app configs |
 | `scripts/` | Agent backup scripts, cache cleanup, audio/tmux helpers, and system tuning |
-| `systemd/user/`, `udev/rules.d/`, `limine` | User timers, NVMe udev rules, and bootloader backup |
+| `systemd/user/`, `udev/rules.d/`, `limine` | User timers, T3 Code agent memory caps, NVMe udev rules, and bootloader backup |
 | `docs/` | Host-specific workstation setup and tuning notes |
 
 ## Backups & Automation
@@ -46,7 +46,8 @@
 Scripts in [`scripts/`](scripts/) are meant to be run directly or symlinked into `~/scripts`:
 
 - **Agent backups (`*-backup.sh`)**: Sync local `antigravity`, `claude`, `codex`, and `opencode` configs plus shared `agents/GLOBAL.md`, rewriting shared-rule symlinks to portable repo-relative paths and scanning/redacting secrets before committing.
-- **Dev cache cleanup**: [`dev-cache-cleanup.sh`](scripts/dev-cache-cleanup.sh) paired with [`systemd/user/dev-cache-cleanup.{service,timer}`](systemd/user/) prunes `mise`, `uv`, `pip`, stale Rust `target/` dirs, and old `/tmp` scratch files weekly.
+- **Dev cache cleanup**: [`dev-cache-cleanup.sh`](scripts/dev-cache-cleanup.sh) paired with [`systemd/user/dev-cache-cleanup.{service,timer}`](systemd/user/) cleans old `/tmp` files daily, keeps large rebuildable caches on disk behind links in `/tmp`, and prunes `mise`, `uv`, `pip` and stale Rust `target/` dirs weekly.
+- **T3 Code agent memory cap**: [`systemd/user/t3code-.scope.d/`](systemd/user/t3code-.scope.d/) limits each agent to 32 GB of RAM and 8 GB of swap. Terminals have no cap.
 - **Workstation helpers**: [`tmux_fzf.sh`](scripts/tmux_fzf.sh), [`tmux_garden.sh`](scripts/tmux_garden.sh), [`pr_viewer.sh`](scripts/pr_viewer.sh), [`audio-jack-setup.sh`](scripts/audio-jack-setup.sh), [`lmstudio-strix-halo.sh`](scripts/lmstudio-strix-halo.sh), and [`nvme-luks-io-tuning.sh`](scripts/nvme-luks-io-tuning.sh).
 
 ```bash

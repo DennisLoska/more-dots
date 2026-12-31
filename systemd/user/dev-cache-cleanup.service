@@ -1,8 +1,10 @@
 [Unit]
-Description=Clean mise, uv, pip, inactive Cargo targets, and stale /tmp dev caches
+Description=Clean stale /tmp files daily, and mise, uv, pip and inactive Cargo targets weekly
+ConditionPathExists=%h/scripts/dev-cache-cleanup.sh
 
 [Service]
 Type=oneshot
 ExecStart=%h/scripts/dev-cache-cleanup.sh
 Nice=19
 IOSchedulingClass=idle
+NoNewPrivileges=yes
